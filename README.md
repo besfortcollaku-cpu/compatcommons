@@ -39,6 +39,10 @@ Open http://127.0.0.1:4173/ in your browser. Select vacuum model or replacement 
 
 The server binds to localhost and serves only the demo assets and fictional lookup fixture. This preview has no production dataset or publishing workflow.
 
+## Contributing
+
+See the [contributor guide](CONTRIBUTING.md) to run checks, report problems and submit changes.
+
 ## License
 
 The original code, schema, README and fictional fixtures are licensed under MIT. Third-party dependencies retain their respective licenses and notices. See LICENSE for the MIT terms.
