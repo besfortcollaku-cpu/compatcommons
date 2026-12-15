@@ -1,5 +1,11 @@
 # CompatCommons local preview
 
+**[Try the live demo](https://besfortcollaku-cpu.github.io/compatcommons/)**
+
+All demo records are fictional and must not be used to choose real replacement parts.
+
+Try `V-0001` in vacuum mode and `DEMO-BAG-C` in bag mode.
+
 A draft compatibility data standard, validator and fictional vacuum-bag lookup demo. All included product and evidence records are fictional. Missing records mean unknown.
 
 ## Setup
