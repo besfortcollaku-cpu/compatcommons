@@ -1,0 +1,239 @@
+{
+  "schema_version": "0.1.0",
+  "dataset_version": "0.1.0",
+  "brands": [
+    {
+      "id": "demo-brand-a",
+      "name": "Fictional A"
+    },
+    {
+      "id": "demo-brand-b",
+      "name": "Fictional B"
+    }
+  ],
+  "products": [
+    {
+      "id": "demo-vac-model",
+      "kind": "model",
+      "name": "Demo vacuum",
+      "category": "vacuum_cleaner",
+      "brand_id": "demo-brand-a",
+      "model_number": "V-0001",
+      "revision": "2",
+      "market": "EU",
+      "identifiers": [
+        {
+          "scheme": "model_number",
+          "namespace": "Fictional A",
+          "value": "V-0001",
+          "scope": "model"
+        }
+      ]
+    },
+    {
+      "id": "demo-bag-item",
+      "kind": "trade_item",
+      "name": "Demo bag pack",
+      "category": "vacuum_bag",
+      "brand_id": "demo-brand-b",
+      "model_id": "demo-bag-model",
+      "identifiers": [
+        {
+          "scheme": "other",
+          "namespace": "fictional-fixture",
+          "value": "DEMO-BAG-001",
+          "scope": "fictional fixture"
+        }
+      ]
+    },
+    {
+      "id": "demo-bag-model",
+      "kind": "model",
+      "name": "Demo bag",
+      "category": "vacuum_bag",
+      "brand_id": "demo-brand-b",
+      "model_number": "F-002",
+      "identifiers": []
+    },
+    {
+      "id": "demo-bag-item-b",
+      "kind": "trade_item",
+      "name": "Fictional bag b",
+      "category": "vacuum_bag",
+      "brand_id": "demo-brand-b",
+      "model_id": "demo-bag-model",
+      "identifiers": [
+        {
+          "scheme": "other",
+          "namespace": "fictional-fixture",
+          "value": "DEMO-BAG-B",
+          "scope": "fictional fixture"
+        }
+      ]
+    },
+    {
+      "id": "demo-bag-item-c",
+      "kind": "trade_item",
+      "name": "Fictional bag c",
+      "category": "vacuum_bag",
+      "brand_id": "demo-brand-b",
+      "model_id": "demo-bag-model",
+      "identifiers": [
+        {
+          "scheme": "other",
+          "namespace": "fictional-fixture",
+          "value": "DEMO-BAG-C",
+          "scope": "fictional fixture"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "demo-evidence-0",
+      "source_type": "independent_test",
+      "publisher": "Fictional Lab",
+      "reference": "fictional://demo-report/0",
+      "observed_on": "2026-01-01",
+      "summary": "Fictional seating check passed.",
+      "product_ids": [
+        "demo-bag-item",
+        "demo-vac-model"
+      ],
+      "rights_status": "cleared",
+      "license": "Fictional demo only",
+      "attribution": "Fictional Lab"
+    },
+    {
+      "id": "demo-evidence-1",
+      "source_type": "independent_test",
+      "publisher": "Fictional Lab",
+      "reference": "fictional://demo-report/1",
+      "observed_on": "2026-01-01",
+      "summary": "Fictional seating check failed.",
+      "product_ids": [
+        "demo-bag-item-b",
+        "demo-vac-model"
+      ],
+      "rights_status": "cleared",
+      "license": "Fictional demo only",
+      "attribution": "Fictional Lab"
+    },
+    {
+      "id": "demo-evidence-2",
+      "source_type": "independent_test",
+      "publisher": "Fictional Lab",
+      "reference": "fictional://demo-report/2",
+      "observed_on": "2026-01-01",
+      "summary": "Fictional fit requires the demo adapter.",
+      "product_ids": [
+        "demo-bag-item-c",
+        "demo-vac-model"
+      ],
+      "rights_status": "cleared",
+      "license": "Fictional demo only",
+      "attribution": "Fictional Lab"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "demo-claim-0",
+      "source_id": "demo-bag-item",
+      "target_id": "demo-vac-model",
+      "predicate": "consumable_for",
+      "outcome": "compatible",
+      "scope": {
+        "market": "EU",
+        "target_revision": "2"
+      },
+      "conditions": [],
+      "evidence_ids": [
+        "demo-evidence-0"
+      ],
+      "submitted_on": "2026-01-02",
+      "review_state": "accepted",
+      "revision": 1
+    },
+    {
+      "id": "demo-claim-1",
+      "source_id": "demo-bag-item-b",
+      "target_id": "demo-vac-model",
+      "predicate": "consumable_for",
+      "outcome": "incompatible",
+      "scope": {
+        "market": "EU",
+        "target_revision": "2"
+      },
+      "conditions": [],
+      "evidence_ids": [
+        "demo-evidence-1"
+      ],
+      "submitted_on": "2026-01-02",
+      "review_state": "accepted",
+      "revision": 1
+    },
+    {
+      "id": "demo-claim-2",
+      "source_id": "demo-bag-item-c",
+      "target_id": "demo-vac-model",
+      "predicate": "consumable_for",
+      "outcome": "conditional",
+      "scope": {
+        "market": "EU",
+        "target_revision": "2"
+      },
+      "conditions": [
+        {
+          "kind": "prerequisite",
+          "operator": "requires",
+          "value": "demo adapter"
+        }
+      ],
+      "evidence_ids": [
+        "demo-evidence-2"
+      ],
+      "submitted_on": "2026-01-02",
+      "review_state": "accepted",
+      "revision": 1
+    }
+  ],
+  "reviews": [
+    {
+      "id": "demo-review-0",
+      "assertion_id": "demo-claim-0",
+      "assertion_revision": 1,
+      "reviewer_id": "demo-reviewer",
+      "decision": "accepted",
+      "reason": "Fictional demo review.",
+      "decided_on": "2026-01-03",
+      "conflict_declared": false
+    },
+    {
+      "id": "demo-review-1",
+      "assertion_id": "demo-claim-1",
+      "assertion_revision": 1,
+      "reviewer_id": "demo-reviewer",
+      "decision": "accepted",
+      "reason": "Fictional demo review.",
+      "decided_on": "2026-01-03",
+      "conflict_declared": false
+    },
+    {
+      "id": "demo-review-2",
+      "assertion_id": "demo-claim-2",
+      "assertion_revision": 1,
+      "reviewer_id": "demo-reviewer",
+      "decision": "accepted",
+      "reason": "Fictional demo review.",
+      "decided_on": "2026-01-03",
+      "conflict_declared": false
+    }
+  ],
+  "manifest": {
+    "created_on": "2026-01-04",
+    "files": [],
+    "licenses": [],
+    "fictional_fixture": true,
+    "migration_notes": []
+  }
+}
