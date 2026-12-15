@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.1.0", "dataset_version": "0.1.0",
+  "brands": [{"id":"demo-brand-a","name":"Fictional A"},{"id":"demo-brand-b","name":"Fictional B"}],
+  "products": [
+    {"id":"demo-vac-model","kind":"model","name":"Demo vacuum","category":"vacuum_cleaner","brand_id":"demo-brand-a","model_number":"V-0001","revision":"2","market":"EU","identifiers":[{"scheme":"model_number","namespace":"Fictional A","value":"V-0001","scope":"model"}]},
+    {"id":"demo-filter-item","kind":"trade_item","name":"Demo filter pack","category":"vacuum_filter","brand_id":"demo-brand-b","model_id":"demo-filter-model","identifiers":[{"scheme":"other","namespace":"fictional-fixture","value":"DEMO-FILTER-001","scope":"fictional fixture"}]},
+    {"id":"demo-filter-model","kind":"model","name":"Demo filter","category":"vacuum_filter","brand_id":"demo-brand-b","model_number":"F-002","identifiers":[]}
+  ],
+  "evidence": [{"id":"demo-evidence","source_type":"independent_test","publisher":"Fictional Lab","reference":"fictional://report-1","observed_on":"2026-01-01","summary":"Fictional fit test for the exact models.","product_ids":["demo-vac-model","demo-filter-item"],"rights_status":"cleared","license":"Fictional fixture; no external source or license claim.","attribution":"Fictional fixture; no real source."}],
+  "assertions": [
+    {"id":"demo-accepted","source_id":"demo-filter-item","target_id":"demo-vac-model","predicate":"consumable_for","outcome":"compatible","scope":{"market":"EU","target_revision":"2"},"conditions":[],"evidence_ids":["demo-evidence"],"submitted_on":"2026-01-02","review_state":"accepted","revision":1},
+    {"id":"demo-conditional","source_id":"demo-filter-item","target_id":"demo-vac-model","predicate":"consumable_for","outcome":"conditional","scope":{"market":"EU","target_revision":"3"},"conditions":[{"kind":"target_revision","operator":"equals","value":"3"}],"evidence_ids":["demo-evidence"],"submitted_on":"2026-01-02","review_state":"accepted","revision":1},
+    {"id":"demo-rejected","source_id":"demo-filter-item","target_id":"demo-vac-model","predicate":"consumable_for","outcome":"incompatible","scope":{"market":"US","target_revision":"2"},"conditions":[],"evidence_ids":["demo-evidence"],"submitted_on":"2026-01-02","review_state":"rejected","revision":1}
+  ],
+  "reviews": [
+    {"id":"demo-review","assertion_id":"demo-accepted","assertion_revision":1,"reviewer_id":"demo-reviewer","decision":"accepted","reason":"Fictional test fixture only.","decided_on":"2026-01-03","conflict_declared":false},
+    {"id":"demo-review-conditional","assertion_id":"demo-conditional","assertion_revision":1,"reviewer_id":"demo-reviewer","decision":"accepted","reason":"Fictional conditional example only.","decided_on":"2026-01-03","conflict_declared":false},
+    {"id":"demo-review-rejected","assertion_id":"demo-rejected","assertion_revision":1,"reviewer_id":"demo-reviewer","decision":"rejected","reason":"Fictional rejected example only.","decided_on":"2026-01-03","conflict_declared":false}
+  ],
+  "manifest": {"created_on":"2026-01-04","files":[],"licenses":[],"fictional_fixture":true,"migration_notes":[]}
+}

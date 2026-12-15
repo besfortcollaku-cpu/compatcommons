@@ -1,0 +1,22 @@
+{
+  "name": "compatcommons-preview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "26.13.1"
+  },
+  "scripts": {
+    "test": "node --test",
+    "validate": "node src/cli.js validate fixtures/dataset.valid.json",
+    "validate:demo": "node src/cli.js validate fixtures/lookup-demo.fictional.json",
+    "schema:check": "node --input-type=module -e \"import Ajv2020 from 'ajv/dist/2020.js'; import addFormats from 'ajv-formats'; import schema from './schema/compatcommons-0.1.0.schema.json' with {type:'json'}; const a=new Ajv2020({strict:true}); addFormats(a); if(!a.validateSchema(schema)) throw Error(JSON.stringify(a.errors)); a.compile(schema); console.log('Public schema: PASS');\"",
+    "lookup": "node src/demo-lookup.js",
+    "demo": "node src/local-demo-server.js"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  },
+  "license": "MIT"
+}

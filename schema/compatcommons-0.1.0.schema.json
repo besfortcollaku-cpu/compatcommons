@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://compatcommons.example/spec/0.1.0/compatcommons.schema.json",
+  "title": "CompatCommons Dataset 0.1.0",
+  "description": "Portable compatibility data. The example domain is reserved and is not a publication endpoint.",
+  "type": "object",
+  "required": ["schema_version", "dataset_version", "brands", "products", "evidence", "assertions", "reviews", "manifest"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "0.1.0" },
+    "dataset_version": { "$ref": "#/$defs/semver" },
+    "brands": { "type": "array", "items": { "$ref": "#/$defs/brand" } },
+    "products": { "type": "array", "items": { "$ref": "#/$defs/product" } },
+    "evidence": { "type": "array", "items": { "$ref": "#/$defs/evidence" } },
+    "assertions": { "type": "array", "items": { "$ref": "#/$defs/assertion" } },
+    "reviews": { "type": "array", "items": { "$ref": "#/$defs/review" } },
+    "manifest": { "$ref": "#/$defs/manifest" }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$", "minLength": 3, "maxLength": 80 },
+    "semver": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "date": { "type": "string", "format": "date" },
+    "scope": {
+      "type": "object", "additionalProperties": false,
+      "properties": { "market": { "type": "string", "minLength": 2 }, "source_revision": { "type": "string", "minLength": 1 }, "target_revision": { "type": "string", "minLength": 1 }, "source_variant_id": { "$ref": "#/$defs/id" }, "target_variant_id": { "$ref": "#/$defs/id" } }
+    },
+    "brand": { "type": "object", "required": ["id", "name"], "additionalProperties": false, "properties": { "id": { "$ref": "#/$defs/id" }, "name": { "type": "string", "minLength": 1, "maxLength": 160 }, "aliases": { "type": "array", "items": { "type": "string" } } } },
+    "identifier": { "type": "object", "required": ["scheme", "namespace", "value", "scope"], "additionalProperties": false, "properties": { "scheme": { "enum": ["gtin", "mpn", "model_number", "other"] }, "namespace": { "type": "string", "minLength": 1 }, "value": { "type": "string", "minLength": 1, "maxLength": 128 }, "scope": { "type": "string", "minLength": 1 }, "normalized_search": { "type": "string", "minLength": 1 } } },
+    "product": { "type": "object", "required": ["id", "kind", "name", "category", "brand_id", "identifiers"], "additionalProperties": false, "properties": { "id": { "$ref": "#/$defs/id" }, "kind": { "enum": ["model", "trade_item"] }, "name": { "type": "string", "minLength": 1, "maxLength": 200 }, "category": { "enum": ["vacuum_cleaner", "vacuum_bag", "vacuum_filter"] }, "brand_id": { "$ref": "#/$defs/id" }, "model_number": { "type": "string", "maxLength": 128 }, "revision": { "type": "string", "maxLength": 64 }, "market": { "type": "string", "maxLength": 64 }, "model_id": { "$ref": "#/$defs/id" }, "identifiers": { "type": "array", "items": { "$ref": "#/$defs/identifier" } } } },
+    "evidence": { "type": "object", "required": ["id", "source_type", "publisher", "reference", "observed_on", "summary", "product_ids", "rights_status", "license", "attribution"], "additionalProperties": false, "properties": { "id": { "$ref": "#/$defs/id" }, "source_type": { "enum": ["manufacturer_documentation", "independent_test", "community_report", "other_documentation"] }, "publisher": { "type": "string", "minLength": 1, "maxLength": 160 }, "reference": { "type": "string", "minLength": 1, "maxLength": 500 }, "observed_on": { "$ref": "#/$defs/date" }, "source_revision": { "type": "string" }, "page": { "type": "string" }, "summary": { "type": "string", "minLength": 1, "maxLength": 1000 }, "product_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } }, "rights_status": { "enum": ["cleared", "unknown", "restricted"] }, "license": { "type": "string", "minLength": 1 }, "attribution": { "type": "string", "minLength": 1, "maxLength": 300 } } },
+    "condition": { "type": "object", "required": ["kind", "operator", "value"], "additionalProperties": false, "properties": { "kind": { "enum": ["market", "source_revision", "target_revision", "prerequisite", "criterion", "other"] }, "operator": { "enum": ["equals", "in", "requires", "text"] }, "value": { "type": "string", "minLength": 1, "maxLength": 300 } } },
+    "assertion": { "type": "object", "required": ["id", "source_id", "target_id", "predicate", "outcome", "scope", "conditions", "evidence_ids", "submitted_on", "review_state", "revision"], "additionalProperties": false, "properties": { "id": { "$ref": "#/$defs/id" }, "source_id": { "$ref": "#/$defs/id" }, "target_id": { "$ref": "#/$defs/id" }, "predicate": { "enum": ["consumable_for", "accessory_for", "replacement_for", "compatible_with", "requires"] }, "outcome": { "enum": ["compatible", "incompatible", "conditional"] }, "scope": { "$ref": "#/$defs/scope" }, "conditions": { "type": "array", "items": { "$ref": "#/$defs/condition" } }, "evidence_ids": { "type": "array", "items": { "$ref": "#/$defs/id" }, "uniqueItems": true }, "submitted_on": { "$ref": "#/$defs/date" }, "review_state": { "enum": ["submitted", "needs_information", "accepted", "rejected", "disputed", "superseded", "retracted"] }, "revision": { "type": "integer", "minimum": 1 }, "supersedes": { "$ref": "#/$defs/id" } } },
+    "review": { "type": "object", "required": ["id", "assertion_id", "assertion_revision", "reviewer_id", "decision", "reason", "decided_on"], "additionalProperties": false, "properties": { "id": { "$ref": "#/$defs/id" }, "assertion_id": { "$ref": "#/$defs/id" }, "assertion_revision": { "type": "integer", "minimum": 1 }, "reviewer_id": { "$ref": "#/$defs/id" }, "decision": { "enum": ["accepted", "rejected", "needs_information", "disputed", "retracted"] }, "reason": { "type": "string", "minLength": 1, "maxLength": 1000 }, "decided_on": { "$ref": "#/$defs/date" }, "conflict_declared": { "type": "boolean" } } },
+    "manifest": { "type": "object", "required": ["created_on", "files", "licenses", "fictional_fixture"], "additionalProperties": false, "properties": { "created_on": { "$ref": "#/$defs/date" }, "files": { "type": "array", "items": { "type": "object", "required": ["path", "sha256"], "additionalProperties": false, "properties": { "path": { "type": "string", "minLength": 1 }, "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" } } } }, "licenses": { "type": "array", "items": { "type": "string" } }, "fictional_fixture": { "type": "boolean" }, "migration_notes": { "type": "array", "items": { "type": "string" } } } }
+  }
+}
