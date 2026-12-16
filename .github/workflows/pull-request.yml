@@ -1,0 +1,22 @@
+name: Pull request checks
+
+on: pull_request
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '26.13.1'
+      - run: npm ci
+      - run: npm test
+      - run: npm run schema:check
+      - run: npm run validate
+      - run: npm run validate:demo
